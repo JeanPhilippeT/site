@@ -90,14 +90,26 @@ export default function LaMaisonPage() {
             </div>
           </div>
 
-          <Image
-            src="/images/la-maison/collage-inspirations-sans-feuille.png"
-            alt="Collage d’inspirations : burnous, vers manuscrits de Baudelaire et tableau bleu"
-            width={516}
-            height={846}
-            sizes="(min-width: 1440px) 650px, (min-width: 1024px) 50vw, (min-width: 640px) calc(100vw - 80px), calc(100vw - 48px)"
-            className="block h-auto w-full lg:order-1 lg:col-span-5 lg:w-[125%] lg:max-w-none"
-          />
+          <div id="collage-inspirations" className="relative w-full lg:order-1 lg:col-span-5 lg:w-[125%] lg:max-w-none">
+            <Image
+              src="/images/la-maison/collage-inspirations-sans-feuille.png"
+              alt="Vers manuscrits de Baudelaire et tableau bleu"
+              width={516}
+              height={846}
+              sizes="(min-width: 1440px) 650px, (min-width: 1024px) 50vw, (min-width: 640px) calc(100vw - 80px), calc(100vw - 48px)"
+              className="block h-auto w-full"
+            />
+            {/* Match the original photo bounds in the 516 × 846 collage. */}
+            <div className="absolute left-[2.51938%] top-[0.94563%] h-[36.40662%] w-[57.75194%] bg-[#EEE7DF] ring-1 ring-[#EEE7DF]">
+              <Image
+                src="/images/la-maison/femme-burnous-indigo.webp"
+                alt="Femme enveloppée dans un burnous en mohair indigo, dans une architecture marocaine épurée."
+                width={1199}
+                height={1312}
+                className="block h-full w-full object-contain object-left"
+              />
+            </div>
+          </div>
         </div>
 
         <section aria-labelledby="maison-creation" className="mt-12 grid gap-7 lg:mt-[calc(4rem-clamp(8rem,16vw,14rem))] lg:grid-cols-12 lg:gap-10">

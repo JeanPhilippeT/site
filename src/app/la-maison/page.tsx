@@ -54,7 +54,7 @@ export default function LaMaisonPage() {
             </figure>
             <div className="mt-8 max-w-prose space-y-5 text-sm leading-relaxed sm:text-base">
               <p>« Le regard d’Irving Penn sur le Maroc m’a beaucoup touché. »</p>
-              <p>De la rencontre de la couture parisienne avec la culture et <span className={styles.resonanceAnchor}>la poésie</span> des savoir-faire du Maroc naît une autre manière d’envisager le vêtement, qui nourrit l’imaginaire de la Maison.</p>
+              <p>De la rencontre de la couture parisienne avec la culture et la poésie des savoir-faire du Maroc naît une autre manière d’envisager le vêtement, qui nourrit l’imaginaire de la Maison.</p>
             </div>
           </div>
           <div className="md:col-span-6 md:col-start-1 md:row-start-2">
@@ -67,15 +67,24 @@ export default function LaMaisonPage() {
               </figcaption>
             </figure>
           </div>
-          <div className={`${styles.resonances} md:col-span-5 md:col-start-8 md:row-start-2 md:-mt-6`}>
-            <h2 id="maison-resonances" className={styles.subtitle}>Les résonances</h2>
-            <div className="mt-5 space-y-5 text-sm leading-relaxed sm:text-base">
-              <p>La poésie comme état d’esprit</p>
-              <p>l’ampleur d’un drapé, la fluidité d’une robe</p>
-              <p>L’art et la nature, ses formes et ses couleurs</p>
-              <p>la profondeur d’un bleu</p>
-              <p>l’ombre et la lumière,</p>
-              <p>l’intime et l’ailleurs</p>
+          <div className={`${styles.natureColumn} grid gap-8 md:col-span-7 md:col-start-6 md:row-start-1 md:gap-6`}>
+            <Image
+              src="/images/la-maison/nature-formes-couleurs.webp"
+              alt="Dunes de sable aux teintes mauves et rosées"
+              width={690}
+              height={411}
+              className={`${styles.naturePhoto} block h-auto w-[72%] justify-self-center`}
+            />
+            <div className="md:ml-[calc((100%+var(--nature-gap))*2/7)]">
+              <h2 id="maison-resonances" className={styles.subtitle}>Les résonances</h2>
+              <div className="mt-5 space-y-5 text-sm leading-relaxed sm:text-base md:space-y-3">
+                <p>La poésie comme état d’esprit</p>
+                <p>l’ampleur d’un drapé, la fluidité d’une robe</p>
+                <p>L’art et la nature, ses formes et ses couleurs</p>
+                <p>la profondeur d’un bleu</p>
+                <p>l’ombre et la lumière,</p>
+                <p>l’intime et l’ailleurs</p>
+              </div>
             </div>
           </div>
         </section>

@@ -82,25 +82,29 @@
     column-gap: clamp(2rem, 6vw, 6rem);
   }
 
-  @supports (top: anchor(top)) {
-    .resonanceAnchor {
-      anchor-name: --maison-resonances-line;
-    }
+  .natureColumn {
+    --nature-gap: 2rem;
 
-    .resonances {
-      position: absolute;
-      position-anchor: --maison-resonances-line;
-      top: anchor(top);
-      width: 100%;
-      margin-top: 0;
-    }
+    /* Keep this column independent of the left column and video offsets. */
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
   }
+
+  .naturePhoto {
+    width: min(66%, 460px);
+  }
+
 }
 
 @media (min-width: 1024px) {
   .burnous,
   .presencePlacement {
     --grid-gap: 2.5rem;
+  }
+
+  .natureColumn {
+    --nature-gap: 2.5rem;
   }
 
   .creation {

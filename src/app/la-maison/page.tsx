@@ -27,93 +27,61 @@ export default function LaMaisonPage() {
 
   return (
     <main id="maison-page" className={`${styles.page} text-black`}>
-      <div className="relative aspect-[3/1] w-full overflow-hidden bg-[#EEE7DF] lg:aspect-[4/1]">
-        <Image
-          src="/images/la-maison/dessin-marrakech-paris-panorama.png"
-          alt="Dessin panoramique de Marrakech à Paris"
-          fill
-          priority
-          sizes="(min-width: 1024px) 75vw, 100vw"
-          className="object-contain mix-blend-multiply [filter:brightness(1.08)_saturate(0.5)]"
-          style={{
-            maskImage: "linear-gradient(to right, transparent, black 4%, black 96%, transparent), linear-gradient(to bottom, black 85%, transparent)",
-            maskComposite: "intersect",
-            WebkitMaskComposite: "source-in",
-            WebkitMaskImage: "linear-gradient(to right, transparent, black 4%, black 96%, transparent), linear-gradient(to bottom, black 85%, transparent)",
-          }}
-        />
-      </div>
-
-      <div className="mx-auto max-w-[1440px] px-6 pb-20 pt-12 sm:px-10 lg:px-16 lg:pb-32 lg:pt-20">
-        <section aria-labelledby="maison-title" className="relative grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="relative z-10 -mt-4 lg:col-span-5 lg:-mt-10">
-            <h1 id="maison-title" className={`${heading.title} ${styles.title} relative lg:left-[calc(32.2vw-max(4rem,(100vw-1440px)/2+4rem))] lg:w-max lg:-translate-x-1/2`}>
-              La Maison
-            </h1>
+      <div className={`${styles.editorial} mx-auto max-w-[1440px] px-6 pb-20 pt-10 sm:px-10 lg:px-16 lg:pb-32 lg:pt-16`}>
+        <section aria-labelledby="maison-title" className="grid items-start gap-8 md:grid-cols-12 lg:gap-10">
+          <div className="md:col-span-5">
+            <h1 id="maison-title" className={`${heading.title} ${styles.title}`}>La Maison</h1>
+            <div className={`${styles.presencePlacement} mt-6 md:mt-12 md:text-right lg:mt-16`}>
+              <h2 className={styles.subtitle}>La présence</h2>
+              <div className={`${styles.presence} mt-4 space-y-4 text-sm leading-relaxed sm:text-base`}>
+                <p>L’assurance, l’élégance, l’allure et la liberté</p>
+                <p>le bonheur d’être soi</p>
+                <p>apparaître sans se dévoiler.</p>
+              </div>
+            </div>
           </div>
-
-          <div className="lg:absolute lg:right-[calc((100%-40px)*7/18+1.5rem)] lg:top-[16%] lg:w-[min(24rem,45%)] lg:text-right">
-            <h2 className={styles.subtitle}>La présence</h2>
-            <p className={`${styles.presence} mt-4 text-sm leading-relaxed sm:text-base`}>
-              <span>L’assurance, l’élégance, l’allure, la sensation,</span>
-              <span>apparaître sans se dévoiler.</span>
-            </p>
+          <div className="grid gap-6 md:col-span-7 md:gap-8">
+            <Image src="/images/la-maison/silhouette-robe-mouvement.png" alt="Amina en robe-poncho nude rosé, la mousseline en mouvement et deux silhouettes floues en arrière-plan" width={1122} height={1402} className="block h-auto w-[44.444444%] justify-self-end md:w-2/3" />
+            <Image src="/images/la-maison/maison-baudelaire.png" alt="Vers manuscrits de Charles Baudelaire, À une passante" width={1983} height={793} className="block h-auto w-full max-w-[36rem] justify-self-end" />
           </div>
-
-          <Image
-            src="/images/la-maison/silhouette-robe-mouvement.png"
-            alt="Amina en robe-poncho nude rosé, la mousseline en mouvement et deux silhouettes floues en arrière-plan"
-            width={1122}
-            height={1402}
-            sizes="(min-width: 1440px) 749px, (min-width: 1024px) 55vw, (min-width: 640px) calc(100vw - 80px), calc(100vw - 48px)"
-            className="block h-auto w-2/3 justify-self-end lg:col-span-7"
-          />
-
-
         </section>
 
-        <div className="mt-2 grid gap-8 lg:mt-[calc((100%*7/18-100px/9)*-0.62477718)] lg:grid-cols-12 lg:gap-10">
-          <div className="mt-4 lg:order-2 lg:col-span-5 lg:col-start-8 lg:mt-0 lg:translate-y-12 lg:self-center">
-            <h2 className={styles.subtitle}>Quelques inspirations</h2>
+        <section id="collage-inspirations" aria-labelledby="maison-resonances" className="relative mt-10 grid items-start gap-12 md:mt-8 md:grid-cols-12 md:gap-x-8 md:gap-y-14 lg:gap-x-10">
+          <div className={`${styles.burnous} md:col-span-6`}>
+            <figure className="w-[76.666667%]">
+              <Image src="/images/la-maison/femme-burnous-indigo.webp" alt="Femme enveloppée dans un burnous en mohair indigo, dans une architecture marocaine épurée." width={1199} height={1312} className="block h-auto w-full" />
+              <figcaption className="mt-2 text-xs italic">Évocation contemporaine en hommage à Irving Penn.</figcaption>
+            </figure>
+            <div className="mt-8 max-w-prose space-y-5 text-sm leading-relaxed sm:text-base">
+              <p>« Le regard d’Irving Penn sur le Maroc m’a beaucoup touché. »</p>
+              <p>De la rencontre de la couture parisienne avec la culture et <span className={styles.resonanceAnchor}>la poésie</span> des savoir-faire du Maroc naît une autre manière d’envisager le vêtement, qui nourrit l’imaginaire de la Maison.</p>
+            </div>
+          </div>
+          <div className="md:col-span-6 md:col-start-1 md:row-start-2">
+            <figure className="w-3/4 max-w-[362px]">
+              <Image src="/images/la-maison/maison-rothko.png" alt="Œuvre verticale de Rothko dans des nuances de bleu" width={362} height={522} className="block h-auto w-full" />
+              <figcaption className="mt-2 text-center text-xs leading-tight">
+                <span className="block">Mark Rothko</span>
+                <cite className="block italic">Green on Blue (Earth-Green and White), 1956</cite>
+                <span className="block text-[11px] text-[#333333]">© 1998 Kate Rothko Prizel &amp; Christopher Rothko - Adagp, Paris, 2026</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div className={`${styles.resonances} md:col-span-5 md:col-start-8 md:row-start-2 md:-mt-6`}>
+            <h2 id="maison-resonances" className={styles.subtitle}>Les résonances</h2>
             <div className="mt-5 space-y-5 text-sm leading-relaxed sm:text-base">
-              <p>
-                La rencontre de la couture parisienne et de la culture marocaine
-                <br />
-                L’ampleur d’un drapé, le jeu de l’ombre et de la lumière
-              </p>
               <p>La poésie comme état d’esprit</p>
-              <p>
-                L’art et la nature, les formes et les couleurs
-                <br />
-                La profondeur d’un bleu, la flore et son étonnante beauté
-              </p>
+              <p>l’ampleur d’un drapé, la fluidité d’une robe</p>
+              <p>L’art et la nature, ses formes et ses couleurs</p>
+              <p>la profondeur d’un bleu</p>
+              <p>l’ombre et la lumière,</p>
+              <p>l’intime et l’ailleurs</p>
             </div>
           </div>
+        </section>
 
-          <div id="collage-inspirations" className="relative w-full lg:order-1 lg:col-span-5 lg:w-[125%] lg:max-w-none">
-            <Image
-              src="/images/la-maison/collage-inspirations-sans-feuille.png"
-              alt="Vers manuscrits de Baudelaire et tableau bleu"
-              width={516}
-              height={846}
-              sizes="(min-width: 1440px) 650px, (min-width: 1024px) 50vw, (min-width: 640px) calc(100vw - 80px), calc(100vw - 48px)"
-              className="block h-auto w-full"
-            />
-            {/* Match the original photo bounds in the 516 × 846 collage. */}
-            <div className="absolute left-[2.51938%] top-[0.94563%] h-[36.40662%] w-[57.75194%] bg-[#EEE7DF] ring-1 ring-[#EEE7DF]">
-              <Image
-                src="/images/la-maison/femme-burnous-indigo.webp"
-                alt="Femme enveloppée dans un burnous en mohair indigo, dans une architecture marocaine épurée."
-                width={1199}
-                height={1312}
-                className="block h-full w-full object-contain object-left"
-              />
-            </div>
-          </div>
-        </div>
-
-        <section aria-labelledby="maison-creation" className="mt-12 grid gap-7 lg:mt-[calc(4rem-clamp(8rem,16vw,14rem))] lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-5 lg:mt-[calc(clamp(8rem,16vw,14rem)+2rem)] lg:translate-x-[calc((100%+40px)*7/25+0.5rem)] lg:text-right">
+        <section aria-labelledby="maison-creation" className={`${styles.creation} mt-8 grid items-start gap-7 lg:grid-cols-12 lg:gap-10`}>
+          <div className={`${styles.creationText} lg:col-span-5 lg:row-start-1 lg:text-right`}>
             <h2 id="maison-creation" className={styles.subtitle}>La création</h2>
             <p className="mt-4 text-sm leading-relaxed sm:text-base">
               La page blanche. Le premier trait.
@@ -121,8 +89,7 @@ export default function LaMaisonPage() {
               Saisir une allure, imaginer un volume, suggérer un mouvement
             </p>
           </div>
-
-          <div className="mt-2 min-w-0 w-4/5 justify-self-end lg:col-span-7 lg:col-start-6 lg:mt-6">
+          <div className="min-w-0 w-4/5 justify-self-end lg:col-span-7 lg:col-start-6 lg:row-start-1 -translate-y-4 lg:-translate-y-1/4">
             {hasDrawingVideo ? (
               <video
                 aria-label="Vidéo de dessin"
@@ -140,18 +107,19 @@ export default function LaMaisonPage() {
           </div>
         </section>
 
-        <section aria-labelledby="maison-moulage" className="mt-20 grid items-center gap-7 lg:mt-36 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:order-2 lg:col-span-4 lg:col-start-7">
+        <section aria-labelledby="maison-moulage" className={`${styles.couture} mt-16 grid items-start gap-6 lg:-mt-6`}>
+          <Image src="/images/la-maison/jp-stockman-ciseau.webp" alt="JeanPhilippe Tourigny coupe la toile sur un mannequin Stockman" width={685} height={882} className="order-1 block h-auto w-[92%] md:col-start-1 md:row-start-1 md:w-full" />
+          <div className="contents md:col-start-2 md:row-start-1 md:block">
             <h2 id="maison-moulage" className={styles.subtitle}>Le geste couture</h2>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed sm:text-base">
-              Avec la toile, la création prend forme
-            </p>
+            <div className="order-2 space-y-6 text-sm leading-relaxed sm:text-base md:mt-6">
+              <p>Avec la toile,<br />la création prend forme.</p>
+              <p>Avec la matière,<br />la silhouette prend vie.</p>
+            </div>
+            <div className={`${styles.couturePair} order-3 grid items-start gap-4 md:mt-8 md:gap-6`}>
+              <Image src="/images/la-maison/geste-couture1.webp" alt="Les mains du couturier ajustent le satin indigo sur le mannequin" width={1120} height={1404} className="block h-auto w-full" />
+              <Image src="/images/la-maison/geste-couture2.webp" alt="JeanPhilippe Tourigny dans son atelier, à côté du mannequin et du satin indigo" width={1088} height={1445} className="block h-auto w-full" />
+            </div>
           </div>
-
-          <MediaPlaceholder
-            label="Photographie ou vidéo du moulage"
-            className="aspect-[5/4] lg:order-1 lg:col-span-6 lg:aspect-[4/5]"
-          />
         </section>
 
         <div className="mt-16 flex justify-center lg:mt-20">

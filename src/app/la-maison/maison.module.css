@@ -44,3 +44,81 @@
     font-size: 1rem;
   }
 }
+
+.editorial {
+  container-type: inline-size;
+}
+
+.couturePair {
+  /* Track widths follow the original ratios so the images share a height. */
+  grid-template-columns: minmax(0, 0.7977208fr) minmax(0, 0.7529412fr);
+}
+
+@media (min-width: 768px) {
+  .burnous,
+  .presencePlacement {
+    --grid-gap: 2rem;
+    --right-column: calc((100cqw + var(--grid-gap)) * 7 / 12 - var(--grid-gap));
+  }
+
+  .burnous {
+    --silhouette-height: calc(var(--right-column) * 2 / 3 * 1402 / 1122);
+    --baudelaire-height: calc(min(var(--right-column), 36rem) * 793 / 1983);
+
+    /* From the end of the opening row back to two thirds of the silhouette. */
+    margin-top: calc(-4rem - var(--baudelaire-height) - var(--silhouette-height) / 3);
+  }
+
+  .presencePlacement {
+    transform: translateX(calc(var(--grid-gap) + var(--right-column) / 3 - 1.5rem));
+  }
+
+  .couture {
+    --previous-gap: 1.5rem;
+    --previous-column: calc((100cqw - 2 * var(--previous-gap)) / 3);
+    --stockman-width: calc(var(--previous-column) * 1.15);
+
+    grid-template-columns: var(--stockman-width) minmax(0, 1fr);
+    column-gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  @supports (top: anchor(top)) {
+    .resonanceAnchor {
+      anchor-name: --maison-resonances-line;
+    }
+
+    .resonances {
+      position: absolute;
+      position-anchor: --maison-resonances-line;
+      top: anchor(top);
+      width: 100%;
+      margin-top: 0;
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  .burnous,
+  .presencePlacement {
+    --grid-gap: 2.5rem;
+  }
+
+  .creation {
+    --rothko-quarter: calc(min((100cqw - 2.5rem) * 3 / 8, 362px) * 522 / 362 / 4);
+
+    margin-top: calc(-1 * var(--rothko-quarter));
+  }
+
+  .creation > :first-child {
+    margin-top: calc(var(--rothko-quarter) + 1.5rem);
+  }
+
+  .creationText {
+    /* The video is right-aligned in 80% of its seven-column grid area. */
+    transform: translateX(calc((100cqw + 2.5rem) * 7 / 60 + 0.5rem));
+  }
+
+  .couture {
+    --previous-gap: 2.5rem;
+  }
+}

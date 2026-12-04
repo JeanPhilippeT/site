@@ -41,7 +41,7 @@ export default function LaMaisonPage() {
             </div>
           </div>
           <div className="grid gap-6 md:col-span-7 md:gap-8">
-            <Image src="/images/la-maison/silhouette-robe-mouvement.png" alt="Amina en robe-poncho nude rosé, la mousseline en mouvement et deux silhouettes floues en arrière-plan" width={1122} height={1402} className="block h-auto w-[44.444444%] justify-self-end md:w-2/3" />
+            <Image src="/images/la-maison/silhouette-robe-mouvement.png" alt="Amina en robe-poncho nude rosé, la mousseline en mouvement et deux silhouettes floues en arrière-plan" width={1122} height={1402} className="block h-auto w-2/3 justify-self-end" />
             <Image src="/images/la-maison/maison-baudelaire.webp" alt="Vers manuscrits de Charles Baudelaire, À une passante" width={1983} height={793} className="block h-auto w-full max-w-[36rem] justify-self-end" />
           </div>
         </section>

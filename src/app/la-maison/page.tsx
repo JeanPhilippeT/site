@@ -69,11 +69,11 @@ export default function LaMaisonPage() {
           </div>
           <div className={`${styles.natureColumn} grid gap-8 md:col-span-7 md:col-start-6 md:row-start-1 md:gap-6`}>
             <Image
-              src="/images/la-maison/nature-formes-couleurs.webp"
-              alt="Dunes de sable aux teintes mauves et rosées"
-              width={690}
-              height={411}
-              className={`${styles.naturePhoto} block h-auto w-[72%] justify-self-center`}
+              src="/images/la-maison/iris-fond-transparent.png"
+              alt="Gros plan d’un iris violet au cœur doré"
+              width={1122}
+              height={1402}
+              className={`${styles.naturePhoto} block h-auto w-[34.3%] justify-self-center`}
             />
             <div className="md:ml-[calc((100%+var(--nature-gap))*2/7)]">
               <h2 id="maison-resonances" className={styles.subtitle}>Les résonances</h2>

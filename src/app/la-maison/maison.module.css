@@ -84,15 +84,7 @@
 
   .natureColumn {
     --nature-gap: 2rem;
-
-    /* Keep this column independent of the left column and video offsets. */
-    position: absolute;
-    inset-inline: 0;
-    top: 0;
-  }
-
-  .naturePhoto {
-    width: min(31.46%, 219.3px);
+    margin-left: calc(-1 * (100cqw + var(--nature-gap)) / 12);
   }
 
 }
@@ -105,6 +97,11 @@
 
   .natureColumn {
     --nature-gap: 2.5rem;
+    --right-column: calc((100cqw + var(--nature-gap)) * 7 / 12 - var(--nature-gap));
+    --rothko-quarter: calc(min((100cqw - 2.5rem) * 3 / 8, 362px) * 522 / 362 / 4);
+
+    /* Allow for the video rising from the following section. */
+    padding-bottom: calc(var(--rothko-quarter) + var(--right-column) * 0.136 + 2rem);
   }
 
   .creation {

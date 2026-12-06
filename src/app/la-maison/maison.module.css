@@ -100,8 +100,8 @@
     --right-column: calc((100cqw + var(--nature-gap)) * 7 / 12 - var(--nature-gap));
     --rothko-quarter: calc(min((100cqw - 2.5rem) * 3 / 8, 362px) * 522 / 362 / 4);
 
-    /* Allow for the video rising from the following section. */
-    padding-bottom: calc(var(--rothko-quarter) + var(--right-column) * 0.136 + 2rem);
+    /* Reserve the removed 24px line and 12px gap to keep the video in place. */
+    padding-bottom: calc(var(--rothko-quarter) + var(--right-column) * 0.136 + 2rem + 36px);
   }
 
   .creation {
@@ -110,11 +110,11 @@
     margin-top: calc(-1 * var(--rothko-quarter));
   }
 
-  .creation > :first-child {
-    margin-top: calc(var(--rothko-quarter) + 1.5rem);
-  }
-
   .creationText {
+    /* The video rises by 1/4 of its height. Add 1/12 to reach its first third. */
+    --video-column: calc((100cqw + 2.5rem) * 7 / 12 - 2.5rem);
+    margin-top: calc(var(--video-column) * 0.8 * 0.6772 / 12);
+
     /* The video is right-aligned in 80% of its seven-column grid area. */
     transform: translateX(calc((100cqw + 2.5rem) * 7 / 60 + 0.5rem));
   }

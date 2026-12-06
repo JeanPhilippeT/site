@@ -87,14 +87,13 @@ export default function LaMaisonPage() {
                 <p>l’ampleur d’un drapé, la fluidité d’une robe</p>
                 <p>L’art et la nature, ses formes et ses couleurs</p>
                 <p>la profondeur d’un bleu</p>
-                <p>l’ombre et la lumière,</p>
-                <p>l’intime et l’ailleurs</p>
+                <p>L’ombre et la lumière, l’intime et l’ailleurs</p>
               </div>
             </div>
           </div>
         </section>
 
-        <section aria-labelledby="maison-creation" className={`${styles.creation} mt-8 grid items-start gap-7 lg:grid-cols-12 lg:gap-10`}>
+        <section aria-labelledby="maison-creation" className={`${styles.creation} mt-16 grid items-start gap-7 md:mt-8 lg:grid-cols-12 lg:gap-10`}>
           <div className={`${styles.creationText} lg:col-span-5 lg:row-start-1 lg:text-right`}>
             <h2 id="maison-creation" className={styles.subtitle}>La création</h2>
             <p className="mt-4 text-sm leading-relaxed sm:text-base">

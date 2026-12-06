@@ -138,14 +138,17 @@ export default function LaMaisonPage() {
           </div>
         </section>
 
-        <div className="mt-16 flex justify-center lg:mt-20">
-          <Link
-            href="/galleries"
-            className={styles.cta}
-          >
-            Découvrir les collections →
-          </Link>
-        </div>
+        <section aria-labelledby="maison-rencontre" className="mt-20 text-center lg:mt-28">
+          <h2 id="maison-rencontre" className={styles.subtitle}>Poursuivre la rencontre</h2>
+          <div className="mx-auto mt-4 grid w-full max-w-[20rem] auto-rows-fr gap-10 sm:gap-12">
+            <Link href="/blog" className={`${styles.cta} grid place-items-center`}>
+              Découvrir le Journal →
+            </Link>
+            <Link href="/galleries" className={`${styles.cta} grid place-items-center`}>
+              Découvrir les collections →
+            </Link>
+          </div>
+        </section>
       </div>
     </main>
   );

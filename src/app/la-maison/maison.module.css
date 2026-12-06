@@ -104,6 +104,20 @@
     padding-bottom: calc(var(--rothko-quarter) + var(--right-column) * 0.136 + 2rem + 36px);
   }
 
+  .rothkoFigure {
+    --video-column: calc((100cqw + 2.5rem) * 7 / 12 - 2.5rem);
+    --video-height: calc(var(--video-column) * 0.8 * 0.6772);
+    --rothko-width: min((100cqw - 2.5rem) * 3 / 8, 362px);
+    --rothko-quarter: calc(var(--rothko-width) * 522 / 362 / 4);
+
+    /* Stop before the creation text in the same column. */
+    position: absolute;
+    left: 0;
+    top: calc(100% - var(--rothko-quarter) + var(--video-height) / 12 - 1.5rem);
+    width: var(--rothko-width);
+    transform: translateY(-100%);
+  }
+
   .creation {
     --rothko-quarter: calc(min((100cqw - 2.5rem) * 3 / 8, 362px) * 522 / 362 / 4);
 

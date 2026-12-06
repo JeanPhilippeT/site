@@ -59,7 +59,7 @@ export default function LaMaisonPage() {
               </div>
             </div>
             <div>
-              <figure className="w-3/4 max-w-[362px]">
+              <figure className={`${styles.rothkoFigure} w-3/4 max-w-[362px]`}>
                 <Image src="/images/la-maison/maison-rothko.png" alt="Œuvre verticale de Rothko dans des nuances de bleu" width={362} height={522} className="block h-auto w-full" />
                 <figcaption className="mt-2 text-center text-xs leading-tight">
                   <span className="block">Mark Rothko</span>

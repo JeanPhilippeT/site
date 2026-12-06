@@ -78,7 +78,10 @@ export default function LaMaisonPage() {
                 height={1484}
                 className="block h-auto w-full"
               />
-              <figcaption className="mt-2 text-center text-xs leading-tight">Nick Knight</figcaption>
+              <figcaption className="mt-2 text-center text-xs leading-tight">
+                <span className="block">Nick Knight</span>
+                <cite className="block italic">Roses (Les Roses), 2019</cite>
+              </figcaption>
             </figure>
             <div className="md:ml-[calc((100%+var(--nature-gap))*2/7)]">
               <h2 id="maison-resonances" className={styles.subtitle}>Les résonances</h2>

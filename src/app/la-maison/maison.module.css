@@ -100,8 +100,8 @@
     --right-column: calc((100cqw + var(--nature-gap)) * 7 / 12 - var(--nature-gap));
     --rothko-quarter: calc(min((100cqw - 2.5rem) * 3 / 8, 362px) * 522 / 362 / 4);
 
-    /* Reserve the removed 24px line and 12px gap to keep the video in place. */
-    padding-bottom: calc(var(--rothko-quarter) + var(--right-column) * 0.136 + 2rem + 36px);
+    /* Reserve 36px from the removed line, minus 15px for the new artwork title. */
+    padding-bottom: calc(var(--rothko-quarter) + var(--right-column) * 0.136 + 2rem + 21px);
   }
 
   .rothkoFigure {
@@ -110,10 +110,10 @@
     --rothko-width: min((100cqw - 2.5rem) * 3 / 8, 362px);
     --rothko-quarter: calc(var(--rothko-width) * 522 / 362 / 4);
 
-    /* Stop before the creation text in the same column. */
+    /* Align the bottom of the credit with the video after its quarter-height rise. */
     position: absolute;
     left: 0;
-    top: calc(100% - var(--rothko-quarter) + var(--video-height) / 12 - 1.5rem);
+    top: calc(100% - var(--rothko-quarter) - var(--video-height) / 4);
     width: var(--rothko-width);
     transform: translateY(-100%);
   }

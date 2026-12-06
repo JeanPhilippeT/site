@@ -138,7 +138,7 @@ export default function LaMaisonPage() {
           </div>
         </section>
 
-        <section aria-labelledby="maison-rencontre" className="mt-28 text-center lg:mt-14">
+        <section aria-labelledby="maison-rencontre" className="mt-[78.4px] text-center md:mt-28 lg:mt-14">
           <h2 id="maison-rencontre" className={styles.subtitle}>Poursuivre la rencontre</h2>
           <div className="mx-auto mt-4 grid w-full max-w-[20rem] auto-rows-fr gap-10 sm:gap-12">
             <Link href="/blog" className={`${styles.cta} grid place-items-center`}>

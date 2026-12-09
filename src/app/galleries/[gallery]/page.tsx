@@ -5,6 +5,13 @@ import { galleries, getGalleryBySlug } from "../../../data/collections";
 import heading from "../../page-heading.module.css";
 import styles from "./gallery.module.css";
 
+const editionGalleries = [
+  { slug: "majorelle", title: "Tunique Majorelle" },
+  { slug: "zellige", title: "Top Zellige" },
+  { slug: "medina", title: "Tunique Médina" },
+  { slug: "musicienne-amazigh", title: "Tunique Musicienne Amazigh" },
+];
+
 export default function GalleryPage({ params }: { params: { gallery: string } }) {
   const gallery = getGalleryBySlug(params.gallery);
 
@@ -35,6 +42,16 @@ export default function GalleryPage({ params }: { params: { gallery: string } })
             />
             <figcaption>Top Majorelle</figcaption>
           </figure>
+        )}
+
+        {gallery.slug === "editions" && (
+          <nav className={styles.related} aria-label="Galeries Éditions">
+            {editionGalleries.map(({ slug, title }) => (
+              <Link key={slug} href={`/collections/editions/${slug}`} className={styles.navigation}>
+                {title} <span aria-hidden="true">→</span>
+              </Link>
+            ))}
+          </nav>
         )}
 
         {gallery.subCollections.length > 0 && (

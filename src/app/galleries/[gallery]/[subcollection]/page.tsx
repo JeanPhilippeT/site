@@ -23,7 +23,7 @@ const SubCollectionPage = ({ params }: SubCollectionPageProps) => {
       <div className="min-h-screen bg-black text-white flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-4xl font-thin mb-4">Collection non trouvée</h1>
-          <Link href="/" className="text-gray-300 hover:text-white transition-colors">
+          <Link href="/preview" className="text-gray-300 hover:text-white transition-colors">
             Retour à l&apos;accueil
           </Link>
         </div>

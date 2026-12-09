@@ -9,7 +9,7 @@ const InterviewPage = () => {
     <div className="min-h-screen bg-white text-black">
       <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
         <Link
-          href="/"
+          href="/preview"
           className="inline-flex items-center space-x-2 text-sm font-light tracking-wide hover:text-gray-300 transition-colors"
         >
           <ArrowLeft size={16} />

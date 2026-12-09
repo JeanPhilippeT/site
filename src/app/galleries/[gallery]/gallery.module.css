@@ -37,11 +37,20 @@
   text-transform: uppercase;
 }
 
-.feature {
+.editionImage {
+  display: block;
+  width: 100%;
   max-width: 430px;
+  height: auto;
 }
 
-.feature img,
+.editionCard {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  max-width: 240px;
+}
+
 .card img {
   display: block;
   width: 100%;
@@ -50,7 +59,6 @@
   object-fit: cover;
 }
 
-.feature figcaption,
 .card h2,
 .related h2 {
   margin-top: 1rem;

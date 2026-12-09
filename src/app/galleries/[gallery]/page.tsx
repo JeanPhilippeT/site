@@ -6,7 +6,6 @@ import heading from "../../page-heading.module.css";
 import styles from "./gallery.module.css";
 
 const editionGalleries = [
-  { slug: "majorelle", title: "Tunique Majorelle" },
   { slug: "zellige", title: "Top Zellige" },
   { slug: "medina", title: "Tunique Médina" },
   { slug: "musicienne-amazigh", title: "Tunique Musicienne Amazigh" },
@@ -31,21 +30,30 @@ export default function GalleryPage({ params }: { params: { gallery: string } })
         <p className={styles.intro}>{gallery.description}</p>
 
         {gallery.slug === "editions" && (
-          <figure className={styles.feature}>
-            <Image
-              src="/images/galleries/overview/editions.jpg"
-              alt="Top Majorelle en satin bleu imprimé"
-              width={427}
-              height={548}
-              sizes="(min-width: 768px) 430px, 90vw"
-              priority
-            />
-            <figcaption>Top Majorelle</figcaption>
-          </figure>
+          <Image
+            src="/images/accueil/image-caftan-noir-page1.png"
+            alt="Caftan noir JeanPhilippe Tourigny"
+            width={1536}
+            height={1024}
+            sizes="(min-width: 768px) 430px, 85vw"
+            className={styles.editionImage}
+            priority
+          />
         )}
 
         {gallery.slug === "editions" && (
           <nav className={styles.related} aria-label="Galeries Éditions">
+            <Link href="/collections/editions/majorelle" className={styles.editionCard}>
+              <Image
+                src="/images/galleries/overview/majorelle-collections.webp"
+                alt=""
+                width={1200}
+                height={1500}
+                sizes="(min-width: 768px) 240px, 85vw"
+                className={styles.editionImage}
+              />
+              <span className={styles.navigation}>Tunique Majorelle <span aria-hidden="true">→</span></span>
+            </Link>
             {editionGalleries.map(({ slug, title }) => (
               <Link key={slug} href={`/collections/editions/${slug}`} className={styles.navigation}>
                 {title} <span aria-hidden="true">→</span>

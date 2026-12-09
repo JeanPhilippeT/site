@@ -82,19 +82,11 @@
     column-gap: clamp(2rem, 6vw, 6rem);
   }
 
-  @supports (top: anchor(top)) {
-    .resonanceAnchor {
-      anchor-name: --maison-resonances-line;
-    }
-
-    .resonances {
-      position: absolute;
-      position-anchor: --maison-resonances-line;
-      top: anchor(top);
-      width: 100%;
-      margin-top: 0;
-    }
+  .natureColumn {
+    --nature-gap: 2rem;
+    margin-left: calc(-1 * (100cqw + var(--nature-gap)) / 12);
   }
+
 }
 
 @media (min-width: 1024px) {
@@ -103,17 +95,40 @@
     --grid-gap: 2.5rem;
   }
 
+  .natureColumn {
+    --nature-gap: 2.5rem;
+    --right-column: calc((100cqw + var(--nature-gap)) * 7 / 12 - var(--nature-gap));
+    --rothko-quarter: calc(min((100cqw - 2.5rem) * 3 / 8, 362px) * 522 / 362 / 4);
+
+    /* Reserve 36px from the removed line, minus 15px for the new artwork title. */
+    padding-bottom: calc(var(--rothko-quarter) + var(--right-column) * 0.136 + 2rem + 21px);
+  }
+
+  .rothkoFigure {
+    --video-column: calc((100cqw + 2.5rem) * 7 / 12 - 2.5rem);
+    --video-height: calc(var(--video-column) * 0.8 * 0.6772);
+    --rothko-width: min((100cqw - 2.5rem) * 3 / 8, 362px);
+    --rothko-quarter: calc(var(--rothko-width) * 522 / 362 / 4);
+
+    /* Align the bottom of the credit with the video after its quarter-height rise. */
+    position: absolute;
+    left: 0;
+    top: calc(100% - var(--rothko-quarter) - var(--video-height) / 4);
+    width: var(--rothko-width);
+    transform: translateY(-100%);
+  }
+
   .creation {
     --rothko-quarter: calc(min((100cqw - 2.5rem) * 3 / 8, 362px) * 522 / 362 / 4);
 
     margin-top: calc(-1 * var(--rothko-quarter));
   }
 
-  .creation > :first-child {
-    margin-top: calc(var(--rothko-quarter) + 1.5rem);
-  }
-
   .creationText {
+    /* The video rises by 1/4 of its height. Add 1/12 to reach its first third. */
+    --video-column: calc((100cqw + 2.5rem) * 7 / 12 - 2.5rem);
+    margin-top: calc(var(--video-column) * 0.8 * 0.6772 / 12);
+
     /* The video is right-aligned in 80% of its seven-column grid area. */
     transform: translateX(calc((100cqw + 2.5rem) * 7 / 60 + 0.5rem));
   }

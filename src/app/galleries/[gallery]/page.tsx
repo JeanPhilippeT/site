@@ -30,18 +30,6 @@ export default function GalleryPage({ params }: { params: { gallery: string } })
         <p className={styles.intro}>{gallery.description}</p>
 
         {gallery.slug === "editions" && (
-          <Image
-            src="/images/accueil/image-caftan-noir-page1.png"
-            alt="Caftan noir JeanPhilippe Tourigny"
-            width={1536}
-            height={1024}
-            sizes="(min-width: 768px) 430px, 85vw"
-            className={styles.editionImage}
-            priority
-          />
-        )}
-
-        {gallery.slug === "editions" && (
           <nav className={styles.related} aria-label="Galeries Éditions">
             <Link href="/collections/editions/majorelle" className={styles.editionCard}>
               <Image

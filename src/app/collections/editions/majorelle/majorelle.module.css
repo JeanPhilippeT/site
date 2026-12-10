@@ -1,0 +1,217 @@
+:global(body):has(.page) {
+  background: #faf6ef;
+}
+
+:global(body):has(.page) > :is(header, footer) {
+  background: transparent;
+}
+
+:global(html):has(.page) { scrollbar-gutter: stable; }
+:global(html):has(.overlay[open]) { overflow: hidden; }
+
+.page {
+  --ivory: #faf6ef;
+  --ink: #191510;
+  --serif: Baskerville, "Times New Roman", serif;
+  color: var(--ink);
+  background: var(--ivory);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "heading" "portrait" "details" "views" "editorial";
+  gap: 1.5rem;
+  max-width: 1700px;
+  margin-inline: auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+.heading { grid-area: heading; }
+.portrait { grid-area: portrait; }
+.details { grid-area: details; }
+.views { grid-area: views; }
+.editorial { grid-area: editorial; }
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 0.38em;
+}
+
+.heading h1 {
+  margin-top: 0.75rem;
+  font: 400 clamp(1.6rem, 2.2vw, 2.4rem)/1.06 var(--serif);
+  text-transform: uppercase;
+}
+
+.editorial p {
+  margin-bottom: clamp(1.5rem, 2.2vw, 2.4rem);
+  font: italic 400 clamp(1.3rem, 1.85vw, 2rem)/1.15 var(--serif);
+}
+
+.editorial .photograph {
+  width: 74%;
+  margin-inline: auto;
+}
+
+.photograph { position: relative; }
+.photograph img { display: block; width: 100%; height: auto; }
+
+.views {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.zoom, .close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  position: absolute;
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+.zoom { right: 0.6rem; bottom: 0.6rem; }
+.portrait .zoom { color: white; background: #191510d9; border: 1px solid white; }
+
+.price { font: 400 clamp(2.5rem, 3.5vw, 3.6rem)/1 var(--serif); margin-bottom: 1.4rem; }
+.label { text-transform: uppercase; font-weight: 600; letter-spacing: 0.035em; }
+.color { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.5rem; }
+.color span { width: 2rem; height: 2rem; background: #1613a2; border: 2px solid #d5ccc0; border-radius: 50%; }
+.sizes { min-width: 0; margin-top: clamp(1.5rem, 2.5vw, 2.75rem); }
+.options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; margin-top: 0.45rem; }
+.options label { position: relative; cursor: pointer; }
+.options input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.options span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border: 1px solid #827a71;
+  border-radius: 4px;
+  font-size: clamp(0.9rem, 1.1vw, 1.12rem);
+}
+.options input:checked + span { background: var(--ink); color: white; border-color: var(--ink); }
+.options input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.guide, .contact {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.guide { margin-top: 0.3rem; }
+.contact { margin-top: 0.75rem; }
+.order {
+  display: grid;
+  place-items: center;
+  min-height: 54px;
+  padding: 0.65rem 0.4rem;
+  margin-top: clamp(1rem, 1.8vw, 2rem);
+  border-radius: 4px;
+  background: var(--ink);
+  color: white;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.order:hover { background: #3e3329; }
+
+.rows { margin-top: clamp(1.25rem, 2.6vw, 2.75rem); border-top: 1px solid #9a9289; }
+.rows button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  width: 100%;
+  min-height: clamp(52px, 4.4vw, 74px);
+  text-align: left;
+  border-bottom: 1px solid #9a9289;
+}
+.rows button:hover { background: #f0e9df; }
+.rows svg { flex-shrink: 0; }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  background: transparent;
+  color: var(--ink);
+}
+.overlay::backdrop { background: rgb(25 21 16 / 19%); }
+.close { top: 0.75rem; right: 1rem; z-index: 1; }
+.panel {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4rem clamp(1.5rem, 4vw, 4rem);
+  background: var(--ivory);
+  animation: slide-in 260ms ease-out;
+}
+.panel h2 { font: 400 clamp(2rem, 3vw, 3rem)/1.1 var(--serif); }
+.subtitle { margin-top: 0.8rem; }
+.enlarged {
+  width: fit-content;
+  max-width: calc(100% - 1.5rem);
+  margin: 3.75rem auto 0;
+}
+.enlarged img { width: auto; max-height: calc(100dvh - 4.5rem); object-fit: contain; }
+
+@keyframes slide-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+@media (min-width: 768px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    grid-template-areas: "heading details" "portrait details" "views editorial";
+    align-items: start;
+    padding-inline: 5vw;
+  }
+  .details { padding-top: 0.8rem; }
+  .panel { width: max(38%, 320px); }
+}
+
+@media (min-width: 1100px) {
+  .layout {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.46fr) minmax(0, 0.9fr) minmax(0, 1.03fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "heading portrait views details" "editorial portrait views details";
+    column-gap: clamp(1rem, 1.5vw, 1.6rem);
+    row-gap: clamp(2rem, 3.25vw, 3.4rem);
+    padding: clamp(2rem, 3.2vw, 3.4rem) 3vw 3.5rem 4.3vw;
+  }
+  .heading, .details { padding-top: clamp(0.7rem, 1.3vw, 1.4rem); }
+  .heading h1 {
+    margin-top: clamp(2rem, 3.5vw, 3.75rem);
+    font-size: clamp(1.35rem, 2.03vw, 2.18rem);
+    white-space: nowrap;
+  }
+  .views { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .details {
+    padding-left: clamp(1.25rem, 2vw, 2.1rem);
+    font-size: clamp(0.87rem, 1.15vw, 1.2rem);
+  }
+  .order { min-height: clamp(54px, 3.8vw, 64px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel { animation: none; }
+}

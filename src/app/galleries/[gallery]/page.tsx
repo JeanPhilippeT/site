@@ -21,11 +21,9 @@ export default function GalleryPage({ params }: { params: { gallery: string } })
   return (
     <main className={styles.page}>
       <div className={styles.content}>
-        {!isCouture && (
-          <Link href="/galleries" className={styles.navigation}>
-            <span aria-hidden="true">←</span> Toutes les collections
-          </Link>
-        )}
+        <Link href="/galleries" className={styles.navigation}>
+          <span aria-hidden="true">←</span> {isCouture ? "Retour vers les collections" : "Toutes les collections"}
+        </Link>
         <h1 className={`${heading.title} ${styles.title}`}>{isCouture ? "La Couture" : gallery.name}</h1>
         <p className={styles.intro}>{gallery.description}</p>
 
@@ -76,9 +74,6 @@ export default function GalleryPage({ params }: { params: { gallery: string } })
             <Link href="/sur-mesure" className="grid gap-2">
               <span className={styles.navigation}>Découvrir l’atelier <span aria-hidden="true">→</span></span>
               <span className="font-serif italic">Votre création sur mesure</span>
-            </Link>
-            <Link href="/galleries" className={styles.navigation}>
-              <span aria-hidden="true">←</span> Retour vers toutes les collections
             </Link>
           </nav>
         ) : (

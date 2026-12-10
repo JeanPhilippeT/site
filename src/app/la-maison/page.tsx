@@ -130,12 +130,10 @@ export default function LaMaisonPage() {
           <Link href="/blog" className={styles.cta}>
             Découvrir le journal <span aria-hidden="true">→</span>
           </Link>
-          <div className="grid gap-2">
-            <Link href="/galleries/couture" className={styles.cta} aria-describedby="maison-couture-subtitle">
-              Découvrir la couture <span aria-hidden="true">→</span>
-            </Link>
-            <p id="maison-couture-subtitle" className="font-serif italic">Création sur mesure</p>
-          </div>
+          <Link href="/sur-mesure" className="grid gap-2">
+            <span className={styles.cta}>Découvrir l’atelier <span aria-hidden="true">→</span></span>
+            <span className="font-serif italic">Création sur mesure</span>
+          </Link>
         </nav>
       </div>
     </main>

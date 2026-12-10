@@ -73,8 +73,9 @@ export default function GalleryPage({ params }: { params: { gallery: string } })
 
         {isCouture ? (
           <nav className={styles.coutureLinks} aria-label="Poursuivre la visite">
-            <Link href="/sur-mesure" className={styles.navigation}>
-              Imaginer votre création sur mesure <span aria-hidden="true">→</span>
+            <Link href="/sur-mesure" className="grid gap-2">
+              <span className={styles.navigation}>Découvrir l’atelier <span aria-hidden="true">→</span></span>
+              <span className="font-serif italic">Votre création sur mesure</span>
             </Link>
             <Link href="/galleries" className={styles.navigation}>
               <span aria-hidden="true">←</span> Retour vers toutes les collections

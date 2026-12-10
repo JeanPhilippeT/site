@@ -65,7 +65,7 @@ export default function SiteHeader() {
               { label: "La Maison", href: "/la-maison" },
               { label: "Collections", href: "/galleries" },
               { label: "Journal", href: "/blog" },
-              { label: "La Couture", href: "/sur-mesure" },
+              { label: "Atelier", href: "/sur-mesure" },
               { label: "Contact", href: "/contact" },
             ].map(({ label, href }) => (
               <Link

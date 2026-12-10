@@ -123,17 +123,20 @@ export default function LaMaisonPage() {
           </div>
         </section>
 
-        <section aria-labelledby="maison-rencontre" className="mt-14 text-center">
-          <h2 id="maison-rencontre" className={styles.subtitle}>Poursuivre la rencontre</h2>
-          <div className="mx-auto mt-4 grid w-full max-w-[20rem] auto-rows-fr gap-10 sm:gap-12">
-            <Link href="/blog" className={`${styles.cta} grid place-items-center`}>
-              Découvrir le Journal →
+        <nav aria-label="Découvrir la Maison" className="mx-auto mt-14 grid w-full max-w-[20rem] gap-10 text-center sm:gap-12">
+          <Link href="/galleries" className={styles.cta}>
+            Découvrir les collections <span aria-hidden="true">→</span>
+          </Link>
+          <Link href="/blog" className={styles.cta}>
+            Découvrir le journal <span aria-hidden="true">→</span>
+          </Link>
+          <div className="grid gap-2">
+            <Link href="/galleries/couture" className={styles.cta} aria-describedby="maison-couture-subtitle">
+              Découvrir la couture <span aria-hidden="true">→</span>
             </Link>
-            <Link href="/galleries" className={`${styles.cta} grid place-items-center`}>
-              Découvrir les collections →
-            </Link>
+            <p id="maison-couture-subtitle" className="font-serif italic">Création sur mesure</p>
           </div>
-        </section>
+        </nav>
       </div>
     </main>
   );

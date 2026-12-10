@@ -26,7 +26,7 @@ export default function GalleryPage({ params }: { params: { gallery: string } })
             <span aria-hidden="true">←</span> Toutes les collections
           </Link>
         )}
-        <h1 className={`${heading.title} ${styles.title}`}>{gallery.name}</h1>
+        <h1 className={`${heading.title} ${styles.title}`}>{isCouture ? "La Couture" : gallery.name}</h1>
         <p className={styles.intro}>{gallery.description}</p>
 
         {gallery.slug === "editions" && (

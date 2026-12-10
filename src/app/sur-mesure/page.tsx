@@ -8,14 +8,15 @@ export default function SurMesurePage() {
   return (
     <main className={styles.page}>
       <div className={`${styles.content} ${couture.content}`}>
-        <section className={styles.split} aria-labelledby="sur-mesure-title">
+        <section className={styles.split} aria-labelledby="atelier-title">
           <div>
-            <h1 id="sur-mesure-title" className={`${heading.title} ${styles.title}`}>Sur-mesure</h1>
-            <h2 className={styles.subtitle}>Une pièce à votre mesure</h2>
+            <h1 id="atelier-title" className={`${heading.title} ${styles.title} !mb-1`}>L’Atelier</h1>
+            <h2 className={styles.subtitle}>Création sur mesure</h2>
             <p className={styles.copy}>
-              Une occasion, une silhouette, une envie de matière. Le projet prend forme à partir d’un premier échange.
+              Une occasion, une silhouette, une envie de matière.<br />
+              Le projet prend forme à partir d’un premier échange.
             </p>
-            <Link href="/contact" className={styles.link}>Parler de votre projet <span aria-hidden="true">→</span></Link>
+            <Link href="/contact" className={styles.link}>Parlons de votre projet <span aria-hidden="true">→</span></Link>
           </div>
           <Image src="/images/galleries/overview/couture.jpg" alt="Caftan bleu nuit brodé d’or" width={428} height={548} sizes="(min-width: 768px) 37vw, 85vw" />
         </section>

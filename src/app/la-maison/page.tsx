@@ -123,22 +123,7 @@ export default function LaMaisonPage() {
           </div>
         </section>
 
-        <section aria-labelledby="maison-moulage" className={`${styles.couture} mt-16 grid items-start gap-6 lg:-mt-6`}>
-          <Image src="/images/la-maison/jp-stockman-ciseau.webp" alt="JeanPhilippe Tourigny coupe la toile sur un mannequin Stockman" width={685} height={882} className="order-1 block h-auto w-[92%] md:col-start-1 md:row-start-1 md:w-full" />
-          <div className="contents md:col-start-2 md:row-start-1 md:block">
-            <h2 id="maison-moulage" className={styles.subtitle}>Le geste couture</h2>
-            <div className="order-2 space-y-6 text-sm leading-relaxed sm:text-base md:mt-6">
-              <p>Avec la toile,<br />la création prend forme.</p>
-              <p>Avec la matière,<br />la silhouette prend vie.</p>
-            </div>
-            <div className={`${styles.couturePair} order-3 grid items-start gap-4 md:mt-8 md:gap-6`}>
-              <Image src="/images/la-maison/geste-couture1.webp" alt="Les mains du couturier ajustent le satin indigo sur le mannequin" width={1120} height={1404} className="block h-auto w-full" />
-              <Image src="/images/la-maison/geste-couture2.webp" alt="JeanPhilippe Tourigny dans son atelier, à côté du mannequin et du satin indigo" width={1088} height={1445} className="block h-auto w-full" />
-            </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="maison-rencontre" className="mt-[78.4px] text-center md:mt-28 lg:mt-14">
+        <section aria-labelledby="maison-rencontre" className="mt-14 text-center">
           <h2 id="maison-rencontre" className={styles.subtitle}>Poursuivre la rencontre</h2>
           <div className="mx-auto mt-4 grid w-full max-w-[20rem] auto-rows-fr gap-10 sm:gap-12">
             <Link href="/blog" className={`${styles.cta} grid place-items-center`}>

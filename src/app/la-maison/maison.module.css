@@ -49,11 +49,6 @@
   container-type: inline-size;
 }
 
-.couturePair {
-  /* Track widths follow the original ratios so the images share a height. */
-  grid-template-columns: minmax(0, 0.7977208fr) minmax(0, 0.7529412fr);
-}
-
 @media (min-width: 768px) {
   .burnous,
   .presencePlacement {
@@ -71,15 +66,6 @@
 
   .presencePlacement {
     transform: translateX(calc(var(--grid-gap) + var(--right-column) / 3 - 1.5rem));
-  }
-
-  .couture {
-    --previous-gap: 1.5rem;
-    --previous-column: calc((100cqw - 2 * var(--previous-gap)) / 3);
-    --stockman-width: calc(var(--previous-column) * 1.15);
-
-    grid-template-columns: var(--stockman-width) minmax(0, 1fr);
-    column-gap: clamp(2rem, 6vw, 6rem);
   }
 
   .natureColumn {
@@ -131,9 +117,5 @@
 
     /* The video is right-aligned in 80% of its seven-column grid area. */
     transform: translateX(calc((100cqw + 2.5rem) * 7 / 60 + 0.5rem));
-  }
-
-  .couture {
-    --previous-gap: 2.5rem;
   }
 }

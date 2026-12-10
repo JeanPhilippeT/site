@@ -1,0 +1,32 @@
+.content {
+  container-type: inline-size;
+}
+
+.subtitle {
+  font-family: Baskerville, "Baskerville Old Face", Georgia, serif;
+  font-size: clamp(1.9rem, 2.6vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.couturePair {
+  /* Track widths follow the original ratios so the images share a height. */
+  grid-template-columns: minmax(0, 0.7977208fr) minmax(0, 0.7529412fr);
+}
+
+@media (min-width: 768px) {
+  .couture {
+    --previous-gap: 1.5rem;
+    --previous-column: calc((100cqw - 2 * var(--previous-gap)) / 3);
+    --stockman-width: calc(var(--previous-column) * 1.15);
+
+    grid-template-columns: var(--stockman-width) minmax(0, 1fr);
+    column-gap: clamp(2rem, 6vw, 6rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .couture {
+    --previous-gap: 2.5rem;
+  }
+}

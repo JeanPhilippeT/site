@@ -37,12 +37,16 @@ function Photograph({ photo, onZoom }: { photo: Photo; onZoom?: (event: MouseEve
 
 export default function Majorelle() {
   const [size, setSize] = useState<(typeof sizes)[number]>();
+  const [showSizeError, setShowSizeError] = useState(false);
+  const firstSize = useRef<HTMLInputElement>(null);
   const [overlay, setOverlay] = useState<Overlay>();
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const panel = overlay && "panel" in overlay ? panels[overlay.panel] : undefined;
   const zoom = overlay && "photo" in overlay ? overlay.photo : undefined;
-  const message = `Bonjour, je souhaite commander la Tunique Majorelle en Bleu Majorelle${size ? `, taille ${size}` : ""}.`;
+  const orderHref = size
+    ? `${orderUrl}?text=${encodeURIComponent(`Bonjour, je souhaite commander la Tunique Majorelle en Bleu Majorelle, taille ${size}.`)}`
+    : undefined;
 
   function open(event: MouseEvent<HTMLButtonElement>, content: Overlay) {
     opener.current = event.currentTarget;
@@ -69,24 +73,49 @@ export default function Majorelle() {
           <h2 className={styles.label}>Coloris</h2>
           <p className={styles.color}><span aria-hidden="true" /> Bleu Majorelle</p>
 
-          <fieldset className={styles.sizes}>
+          <fieldset className={styles.sizes} aria-describedby={showSizeError ? "majorelle-size-error" : undefined}>
             <legend className={styles.label}>Tailles</legend>
             <div className={styles.options}>
               {sizes.map((option) => (
                 <label key={option}>
-                  <input type="radio" name="majorelle-size" value={option} checked={size === option} onChange={() => setSize(option)} />
+                  <input
+                    ref={option === sizes[0] ? firstSize : undefined}
+                    type="radio"
+                    name="majorelle-size"
+                    value={option}
+                    checked={size === option}
+                    aria-invalid={showSizeError || undefined}
+                    onChange={() => {
+                      setSize(option);
+                      setShowSizeError(false);
+                    }}
+                  />
                   <span>{option}</span>
                 </label>
               ))}
             </div>
+            {showSizeError && (
+              <p id="majorelle-size-error" className={styles.sizeError} role="alert">
+                Choisissez une taille pour commander
+              </p>
+            )}
           </fieldset>
           <button type="button" className={styles.guide} aria-haspopup="dialog" onClick={(event) => open(event, { panel: "size" })}>
             Guide des tailles
           </button>
 
-          <a className={styles.order} href={`${orderUrl}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">
-            Commander la pièce
-          </a>
+          {orderHref ? (
+            <a className={styles.order} href={orderHref} target="_blank" rel="noopener noreferrer">
+              Commander la pièce
+            </a>
+          ) : (
+            <button type="button" className={styles.order} onClick={() => {
+              setShowSizeError(true);
+              firstSize.current?.focus();
+            }}>
+              Commander la pièce
+            </button>
+          )}
           <Link className={styles.contact} href="/contact">Contacter la Maison</Link>
 
           <div className={styles.rows}>

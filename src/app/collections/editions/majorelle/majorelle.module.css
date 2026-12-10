@@ -102,7 +102,10 @@
   font-size: clamp(0.9rem, 1.1vw, 1.12rem);
 }
 .options input:checked + span { background: var(--ink); color: white; border-color: var(--ink); }
-.options input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+.options input:focus-visible + span,
+.options input[aria-invalid="true"]:focus + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.sizeError { margin-top: 0.6rem; color: #8e2924; font-size: 0.875rem; }
 
 .guide, .contact {
   display: grid;
@@ -117,6 +120,7 @@
 .contact { margin-top: 0.75rem; }
 .order {
   display: grid;
+  width: 100%;
   place-items: center;
   min-height: 54px;
   padding: 0.65rem 0.4rem;

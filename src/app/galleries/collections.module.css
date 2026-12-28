@@ -32,28 +32,9 @@
   outline-offset: 4px;
 }
 
-.media {
+.cover {
   width: 100%;
   aspect-ratio: 428 / 548;
-  overflow: hidden;
-}
-
-.card:nth-child(1) .media {
-  background: #0d1946;
-}
-
-.card:nth-child(2) .media {
-  background: #e9cbbc;
-}
-
-.card:nth-child(3) .media {
-  background: #344b6a;
-}
-
-.cover {
-  display: block;
-  width: 100%;
-  height: 100%;
   object-fit: contain;
 }
 

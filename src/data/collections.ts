@@ -18,8 +18,16 @@ export interface Gallery {
   subCollections: SubCollection[];
 }
 
-// DIFFUSION Gallery Sub-Collections
-const diffusionSubCollections: SubCollection[] = [
+// SIGNATURES Gallery Sub-Collections
+const signatureSubCollections: SubCollection[] = [
+  {
+    id: 'dancing-silk',
+    name: 'Dancing Silk',
+    slug: 'dancing-silk',
+    description: 'Une robe en mousseline rose poudré, dessinée pour accompagner le mouvement.',
+    mainImage: '/images/galleries/overview/dancing-silk-page-collection-signatures.webp',
+    images: ['/images/galleries/overview/dancing-silk-page-collection-signatures.webp']
+  },
   {
     id: 'black-swan',
     name: 'Black Swan',
@@ -33,7 +41,11 @@ const diffusionSubCollections: SubCollection[] = [
       '/images/galleries/diffusion/black-swan/caftan-couture-sequins-black-swan-3.webp',
       '/images/galleries/diffusion/black-swan/caftan-couture-sequins-black-swan-5.webp'
     ]
-  },
+  }
+];
+
+// COUTURE Gallery Sub-Collections
+const coutureSubCollections: SubCollection[] = [
   {
     id: 'bold-shadow',
     name: 'Bold Shadow',
@@ -46,11 +58,7 @@ const diffusionSubCollections: SubCollection[] = [
       '/images/galleries/diffusion/bold-shadow/caftan-couture-black-blue-orgaza-silk-3.webp',
       '/images/galleries/diffusion/bold-shadow/caftan-couture-black-blue-orgaza-silk-4.webp'
     ]
-  }
-];
-
-// COUTURE Gallery Sub-Collections
-const coutureSubCollections: SubCollection[] = [
+  },
   {
     id: 'queen-of-satin',
     name: 'Queen of Satin',
@@ -105,9 +113,9 @@ export const galleries: Gallery[] = [
     id: 'signatures',
     name: 'SIGNATURES',
     slug: 'signatures',
-    description: 'Une collection accessible qui démocratise l\'excellence artisanale, offrant l\'élégance JPT à un public plus large.',
-    coverImage: '/images/galleries/diffusion/black-swan/caftan-couture-sequins-black-swan-5.webp',
-    subCollections: diffusionSubCollections
+    description: 'Des silhouettes qui expriment la coupe, le mouvement et la liberté de la Maison.',
+    coverImage: '/images/galleries/overview/dancing-silk-page-collection-signatures.webp',
+    subCollections: signatureSubCollections
   },
   {
     id: 'couture',

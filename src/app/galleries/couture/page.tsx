@@ -33,8 +33,7 @@ export default function CouturePage() {
                   <Image
                     src={piece.mainImage}
                     alt={piece.name}
-                    width={index === 0 ? 941 : 1200}
-                    height={index === 0 ? 1672 : 1600}
+                    fill
                     className={styles.image}
                     sizes={index === 0 ? "(max-width: 767px) 90vw, 43vw" : "(max-width: 767px) 90vw, 42vw"}
                     priority={index === 0}

@@ -21,7 +21,7 @@ export default function PreviewPage() {
           <nav className="order-3 flex w-full gap-6 overflow-x-auto whitespace-nowrap py-3 text-[10px] uppercase tracking-[0.18em] lg:order-none lg:w-auto lg:gap-12 lg:text-[11px]">
             <a href="/preview">Accueil</a>
             <a href="/preview#maison">La Maison</a>
-            <a href="/preview#collections">Collections</a>
+            <a href="/galleries">Collections</a>
             <a href="/preview#journal">Journal</a>
             <a href="/preview#sur-mesure">Sur-mesure</a>
             <a href="/preview#contact">Contact</a>

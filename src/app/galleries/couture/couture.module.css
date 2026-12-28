@@ -159,8 +159,8 @@
     background: #d9dfe2;
   }
   .featured .media {
-    aspect-ratio: 4 / 5;
-    max-height: 720px;
+    height: min(55vw, 720px);
+    aspect-ratio: auto;
   }
   .featured .caption {
     align-self: center;

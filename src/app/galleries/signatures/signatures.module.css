@@ -72,6 +72,10 @@
   transform: scale(1.025);
 }
 
+.card:nth-child(2) .image {
+  object-fit: cover;
+}
+
 .caption {
   display: flex;
   align-items: start;

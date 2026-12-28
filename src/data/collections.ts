@@ -18,8 +18,16 @@ export interface Gallery {
   subCollections: SubCollection[];
 }
 
-// DIFFUSION Gallery Sub-Collections
-const diffusionSubCollections: SubCollection[] = [
+// SIGNATURES Gallery Sub-Collections
+const signatureSubCollections: SubCollection[] = [
+  {
+    id: 'dancing-silk',
+    name: 'Dancing Silk',
+    slug: 'dancing-silk',
+    description: 'Une robe en mousseline rose poudré, dessinée pour accompagner le mouvement.',
+    mainImage: '/images/galleries/overview/dancing-silk-page-collection-signatures.webp',
+    images: ['/images/galleries/overview/dancing-silk-page-collection-signatures.webp']
+  },
   {
     id: 'black-swan',
     name: 'Black Swan',
@@ -33,6 +41,18 @@ const diffusionSubCollections: SubCollection[] = [
       '/images/galleries/diffusion/black-swan/caftan-couture-sequins-black-swan-3.webp',
       '/images/galleries/diffusion/black-swan/caftan-couture-sequins-black-swan-5.webp'
     ]
+  }
+];
+
+// COUTURE Gallery Sub-Collections
+const coutureSubCollections: SubCollection[] = [
+  {
+    id: 'kaftan-ocean',
+    name: 'Kaftan Océan',
+    slug: 'kaftan-ocean',
+    description: 'Le lamé argenté capte la lumière comme une surface d’eau en mouvement.',
+    mainImage: '/images/galleries/overview/caftan-ocean-page-collections-couture.webp',
+    images: ['/images/galleries/overview/caftan-ocean-page-collections-couture.webp']
   },
   {
     id: 'bold-shadow',
@@ -46,11 +66,7 @@ const diffusionSubCollections: SubCollection[] = [
       '/images/galleries/diffusion/bold-shadow/caftan-couture-black-blue-orgaza-silk-3.webp',
       '/images/galleries/diffusion/bold-shadow/caftan-couture-black-blue-orgaza-silk-4.webp'
     ]
-  }
-];
-
-// COUTURE Gallery Sub-Collections
-const coutureSubCollections: SubCollection[] = [
+  },
   {
     id: 'queen-of-satin',
     name: 'Queen of Satin',
@@ -105,16 +121,16 @@ export const galleries: Gallery[] = [
     id: 'signatures',
     name: 'SIGNATURES',
     slug: 'signatures',
-    description: 'Une collection accessible qui démocratise l\'excellence artisanale, offrant l\'élégance JPT à un public plus large.',
-    coverImage: '/images/galleries/diffusion/black-swan/caftan-couture-sequins-black-swan-5.webp',
-    subCollections: diffusionSubCollections
+    description: 'Des silhouettes qui expriment la coupe, le mouvement et la liberté de la Maison.',
+    coverImage: '/images/galleries/overview/dancing-silk-page-collection-signatures.webp',
+    subCollections: signatureSubCollections
   },
   {
     id: 'couture',
     name: 'COUTURE',
     slug: 'couture',
-    description: 'L\'excellence de la haute couture parisienne, où chaque pièce est une œuvre d\'art créée sur mesure.',
-    coverImage: '/images/galleries/couture/queen-of-satin/caftan-couture-night-blue-satin-silk-handmade-swarovski-embroidery-1.webp',
+    description: 'Des créations singulières où les matières, la coupe et les savoir-faire dialoguent entre Marrakech et Paris.',
+    coverImage: '/images/galleries/overview/caftan-ocean-page-collections-couture.webp',
     subCollections: coutureSubCollections
   }
 ];
@@ -126,7 +142,7 @@ export const homeGalleries = galleries
     ? { ...gallery, id: 'diffusion', slug: 'diffusion', name: 'DIFFUSION Gallery' }
     : { ...gallery, name: 'COUTURE Gallery' });
 
- // Helper functions
+// Helper functions
 export const getGalleryBySlug = (slug: string): Gallery | undefined => {
   const canonicalSlug = slug === 'diffusion' ? 'signatures' : slug;
   return galleries.find(gallery => gallery.slug === canonicalSlug);

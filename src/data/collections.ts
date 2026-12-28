@@ -47,6 +47,14 @@ const signatureSubCollections: SubCollection[] = [
 // COUTURE Gallery Sub-Collections
 const coutureSubCollections: SubCollection[] = [
   {
+    id: 'kaftan-ocean',
+    name: 'Kaftan Océan',
+    slug: 'kaftan-ocean',
+    description: 'Le lamé argenté capte la lumière comme une surface d’eau en mouvement.',
+    mainImage: '/images/galleries/overview/caftan-ocean-page-collections-couture.webp',
+    images: ['/images/galleries/overview/caftan-ocean-page-collections-couture.webp']
+  },
+  {
     id: 'bold-shadow',
     name: 'Bold Shadow',
     slug: 'bold-shadow',
@@ -121,8 +129,8 @@ export const galleries: Gallery[] = [
     id: 'couture',
     name: 'COUTURE',
     slug: 'couture',
-    description: 'L\'excellence de la haute couture parisienne, où chaque pièce est une œuvre d\'art créée sur mesure.',
-    coverImage: '/images/galleries/couture/queen-of-satin/caftan-couture-night-blue-satin-silk-handmade-swarovski-embroidery-1.webp',
+    description: 'Des créations singulières où les matières, la coupe et les savoir-faire dialoguent entre Marrakech et Paris.',
+    coverImage: '/images/galleries/overview/caftan-ocean-page-collections-couture.webp',
     subCollections: coutureSubCollections
   }
 ];
